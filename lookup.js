@@ -13,7 +13,7 @@ async function json(url) {
   return r.json();
 }
 let words;
-const loadWords = async () => (words ??= await json("words.json"));
+export const loadWords = async () => (words ??= await json("words.json"));
 
 async function senses(word) {
   const data = await json(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(word)}`);
@@ -33,7 +33,7 @@ export function rankExamples(sentences) {
     return [{ en: s.text, zh: t.text, score: (t.script === "Hant") * 10 + t.is_direct + (n >= 5 && n <= 16) * 2 }];
   }).sort((a, b) => b.score - a.score).map(({ en, zh }) => ({ en, zh }));
 }
-async function examples(word) {
+export async function examples(word) {
   const q = encodeURIComponent(word.includes(" ") ? `"${word}"` : `=${word}`);
   const data = await json(`https://api.tatoeba.org/unstable/sentences?lang=eng&q=${q}&trans:lang=cmn&sort=relevance&limit=20`);
   return rankExamples(data?.data ?? []).slice(0, 6);

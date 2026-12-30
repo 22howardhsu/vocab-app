@@ -5,13 +5,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="單字本">
 <title>單字本</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=2"></head><body>
 <main>
 <section id="page-search">
  <form id="search"><input id="q" type="search" placeholder="查單字" aria-label="查單字" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button>查</button></form>
  <p id="sync" role="status" class="sub"></p><article id="result"></article>
 </section>
 <section id="page-review" hidden><article id="review"></article></section>
+<section id="page-quiz" hidden><article id="quiz"></article></section>
 <section id="page-settings" hidden>
  <h2>連接 Obsidian 筆記庫</h2><p id="status" role="status"></p>
  <form id="settings">
@@ -22,5 +23,5 @@
  <p class="sub">權杖只存在這支手機，只會傳給 GitHub。</p>
  <h2>資料來源</h2><p class="sub">解釋：Wiktionary（CC BY-SA 4.0）。例句：Tatoeba（CC BY 2.0 FR）。音標：Free Dictionary API。搭配詞：Datamuse。中文：ECDICT；† 為 MyMemory 機器翻譯。級別：大學入學考試中心《高中英文參考詞彙表》，僅供非營利使用。</p>
 </section></main>
-<nav><button id="tab-search">查詞</button><button id="tab-review">複習</button><button id="tab-settings">設定</button></nav>
-<script type="module" src="app.js"></script></body></html>
+<nav><button id="tab-search">查詞</button><button id="tab-review">複習</button><button id="tab-quiz">測驗</button><button id="tab-settings">設定</button></nav>
+<script type="module" src="app.js?v=2"></script></body></html>
