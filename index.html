@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'self' https://api.github.com https://en.wiktionary.org https://api.tatoeba.org https://api.dictionaryapi.dev https://api.datamuse.com https://api.mymemory.translated.net">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="單字本">
+<title>單字本</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<main>
+<section id="page-search">
+ <form id="search"><input id="q" type="search" placeholder="查單字" aria-label="查單字" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button>查</button></form>
+ <p id="sync" role="status" class="sub"></p><article id="result"></article>
+</section>
+<section id="page-review" hidden><article id="review"></article></section>
+<section id="page-settings" hidden>
+ <h2>連接 Obsidian 筆記庫</h2><p id="status" role="status"></p>
+ <form id="settings">
+  <label>GitHub 筆記庫<input id="repo" placeholder="帳號/筆記庫名稱" autocapitalize="off" autocorrect="off" required></label>
+  <label>存取權杖<input id="token" type="password" autocomplete="off" required></label>
+  <button class="wide">連接</button></form>
+ <button id="disconnect" class="wide plain">移除權杖</button>
+ <p class="sub">權杖只存在這支手機，只會傳給 GitHub。</p>
+ <h2>資料來源</h2><p class="sub">解釋：Wiktionary（CC BY-SA 4.0）。例句：Tatoeba（CC BY 2.0 FR）。音標：Free Dictionary API。搭配詞：Datamuse。中文：ECDICT；† 為 MyMemory 機器翻譯。級別：大學入學考試中心《高中英文參考詞彙表》，僅供非營利使用。</p>
+</section></main>
+<nav><button id="tab-search">查詞</button><button id="tab-review">複習</button><button id="tab-settings">設定</button></nav>
+<script type="module" src="app.js"></script></body></html>
